@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app   # local development only
+      POSTGRES_DB: app
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "app"]
+      interval: 3s
+      retries: 10
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://app:app@db:5432/app
+    ports: ["8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
