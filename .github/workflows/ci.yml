@@ -70,4 +70,4 @@ jobs:
               run: |
                 IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/app-delivery:${GITHUB_SHA}"
                 docker tag "app-delivery:${GITHUB_SHA}" "$IMAGE"
-                docker push 
+                docker push $IMAGE
