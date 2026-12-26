@@ -9,7 +9,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: ghcr.io/rid1lawal/app-delivery:9e978feaf9699ccd456c39ff785ad53a692be2f8
+          image: ghcr.io/rid1lawal/app-delivery:3cff036d1e6de976b68a34d231678971b2cecb4c
           ports: [{containerPort: 8000}]
           env:
             - {name: DATABASE_URL, value: "postgresql://app:app@db:5432/app"}
