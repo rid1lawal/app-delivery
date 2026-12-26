@@ -44,6 +44,7 @@ def ready():
 
 @app.get("/items")
 def list_items():
+    raise HTTPException(500, "deliberate canary test")
     return [{"id": i, "name": n} for i, n in query("SELECT id, name FROM items ORDER BY id")]
 
 
